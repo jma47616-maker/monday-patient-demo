@@ -726,7 +726,7 @@ const BASE=new URL('.',location.href).href;
    played last week's build gets this week's file instead of the cached one.
    The cases parse the return URL with `new URL()`, so an existing ?v= is
    preserved when they append mp_done/mp_score. */
-const APP_VERSION='1.5.29';
+const APP_VERSION='1.5.30';
 
 /* ============ governance notice ============
    One source of truth for the Caldicott / simulation-only wording.
@@ -1187,7 +1187,8 @@ function enterApp(){
 const PROGRAMMES=[
   {id:'weekly', ico:'⌂', title:'Weekly patients', text:'A new acute-medicine case every Monday — about fifteen minutes on your phone.', open:()=>openHub('home')},
   {id:'paces',  ico:'✦', title:'PACES', text:'Signs and differentials for the stations. No timer, no score.', open:()=>showPacesPage()},
-  {id:'ukmla',  ico:'✎', title:'UKMLA', text:'The MLA content map, in plain English.', hidden:true, open:()=>{ location.href=`${BASE}mla.html?v=${APP_VERSION}`; }}
+  {id:'ukmla',  ico:'✎', title:'UKMLA', text:'The MLA content map, in plain English.', hidden:true, open:()=>{ location.href=`${BASE}mla.html?v=${APP_VERSION}`; }},
+  {id:'mrcp1',  ico:'✚', title:'MRCP Part 1', text:'Timed best-of-five papers with full explanations, and a visual textbook.', hidden:true, open:()=>{ location.href=`${BASE}mrcp1.html?v=${APP_VERSION}`; }}
 ];
 function openHub(v){ $('#chooser').classList.remove('on'); $('#app').classList.add('on'); go(v||'home'); }
 function chooserShell(inner){
