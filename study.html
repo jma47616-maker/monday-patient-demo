@@ -726,7 +726,7 @@ const BASE=new URL('.',location.href).href;
    played last week's build gets this week's file instead of the cached one.
    The cases parse the return URL with `new URL()`, so an existing ?v= is
    preserved when they append mp_done/mp_score. */
-const APP_VERSION='1.5.36';
+const APP_VERSION='1.5.37';
 
 /* ============ governance notice ============
    One source of truth for the Caldicott / simulation-only wording.
@@ -745,7 +745,7 @@ document.querySelectorAll('[data-disclaimer]').forEach(n=>{n.innerHTML=DISCLAIME
    add its id to OPEN_WEEKS. To drop its Friday debrief, add the
    id to OPEN_DEBRIEFS. That is the only edit required.
    ============================================================ */
-const OPEN_WEEKS    = ['w01','w02','w03','w04','w05','w06','w07','w08','w09','w10','w11'];   // playable now
+const OPEN_WEEKS    = ['w01','w02','w03','w04','w05','w06','w07','w08','w09','w10','w11','w12'];   // playable now
 const OPEN_DEBRIEFS = [];        // Friday debriefs released so far
 const TEASERS       = 2;         // how many not-yet-released cases to preview as "coming soon"
 
@@ -774,7 +774,7 @@ function feedbackBannerHTML(){
 }
 /* PREVIEW_WEEKS: built but not released. Only an observer account (public.observers) can open them;
    trainees still see them locked. Release = move the id into OPEN_WEEKS and drop it here. */
-const PREVIEW_WEEKS = ['w12'];
+const PREVIEW_WEEKS = [];
 /* PREVIEW_URLS: a rebuilt case staged beside the live one. An observer launching that week gets the rebuild;
    everyone else still gets w.url. Swap = point w.url at the new file (or copy it over) and drop the entry. */
 const PREVIEW_URLS = { w01:'ugib-v2.html', w02:'mi-v2.html', w03:'ttp-v2.html', w04:'thyroid-v2.html', w05:'haemoptysis-v2.html' };
@@ -853,10 +853,10 @@ const PROGRAM=[
   evidence:'ESVS 2025 mesenteric and renal guideline · WSES 2022 acute mesenteric ischaemia · NICE NG148 (contrast in an emergency) · Cochrane: analgesia in acute abdominal pain · EHRA 2021 DOAC practical guide · NICE NG5 medicines reconciliation',
   obj:['Treat ten-out-of-ten pain with a soft abdomen as an alarm, not a reassurance','Do not be reassured by a NEWS2 of 4 or a first lactate of 2.6: repeat the gas and read the trend','Find the source: send the apixaban level rather than taking the list at its word, and join the AF to the abdomen','Ask for the right scan now: a CT angiogram, arterial and portal venous phases, without waiting for the creatinine','Call the surgeons early: time to flow decides the bowel','Treat while you wait: fluid, opioid, nil by mouth, antibiotics, heparin as the surgeons direct; leave the AF alone'],
   read:[{t:'ESVS 2025 clinical practice guidelines on mesenteric arterial and venous disease (chapter 5)',url:'https://doi.org/10.1016/j.ejvs.2025.06.010'},{t:'WSES 2022 guidelines: acute mesenteric ischaemia',url:'https://doi.org/10.1186/s13017-022-00443-x'},{t:'NICE NG148 — contrast in an emergency (recs 1.1.5–1.1.7)',url:'https://www.nice.org.uk/guidance/ng148/chapter/Recommendations'},{t:'Cochrane — analgesia in acute abdominal pain',url:'https://doi.org/10.1002/14651858.CD005660.pub3'},{t:'EHRA 2021 practical guide on NOACs in atrial fibrillation',url:'https://doi.org/10.1093/europace/euab065'}]},
- {id:'w12',t:'The mystery finale',sub:'Everything you have learned',month:'Month 3',caseId:'halls',url:BASE+'halls.html',debrief:'video',
-  evidence:'Synthesis across the series — NICE, RCUK and specialty-society guidance',
-  obj:['Reason from a constellation','Treat the cause, not the number','Know when to stop'],
-  read:[{t:'Bring it all together — revision'}]},
+ {id:'w12',t:'The mystery finale',sub:'Failed chest infection vs TTP vs leukaemia',month:'Month 3',caseId:'halls',url:BASE+'halls.html',debrief:'notes',
+  evidence:'ITP International Consensus Report 2019 (Provan et al.) · BSH guideline on autoimmune haemolytic anaemia 2017 · NICE NG138 / BTS community-acquired pneumonia',
+  obj:['Read the analyser: an impossible MCHC with agglutination means a cold antibody, so rewarm the sample','Before calling TTP, look for schistocytes and check the DAT: PLASMIC needs a microangiopathy first','ITP with wet purpura: steroid and IVIg, no platelets unless the bleeding is life-threatening, stop NSAIDs, no LMWH, send an HIV and hepatitis screen','Cold haemolysis: keep him warm, use a blood warmer and treat the trigger, because steroids are unreliable for it','Beta-lactams fail atypical pneumonia: give clarithromycin or doxycycline'],
+  read:[{t:'Updated international consensus report on ITP (Provan et al., Blood Adv 2019)',url:'https://doi.org/10.1182/bloodadvances.2019000812'},{t:'BSH guideline: diagnosis and management of primary autoimmune haemolytic anaemia (Hill et al., 2017)',url:'https://doi.org/10.1111/bjh.14478'},{t:'NICE NG138 — pneumonia (community-acquired): antimicrobial prescribing',url:'https://www.nice.org.uk/guidance/ng138'}]},
  {id:'w13',t:'Cardiac arrest',sub:'Adult ALS and the reversible causes',month:'Month 3',caseId:'als-arrest',url:BASE+'als.html',debrief:'video',
   evidence:'RCUK Adult Advanced Life Support 2025 · ERC 2021 · ILCOR CoSTR',
   obj:['Run the adult ALS algorithm to 2025','Time adrenaline and amiodarone correctly','Find and treat every reversible cause'],
