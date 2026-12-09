@@ -1496,7 +1496,8 @@ const DATA_EXAM = (function(){
   /* Listening zones: [id, left %, top %, label]. Week 11's figures, kept as the starting point; the diagram agent draws
      the two chest pictures (a young man's chest, front and back) to that template or returns new figures.
      halls-hs.mp3 = a copy of TTP's ttp-hs-normal.mp3 (normal heart sounds). halls-crackles.mp3 = crackles from
-     Wikimedia; the page plays one clip per view, so the front and back views both play it. */
+     Wikimedia. The back view plays crackles in the middle and lower zones only; its two upper zones carry their own
+     normal clip (owner, 2026-12-09). */
   const zones = {
     heart: { img:"halls-chest-front.svg", alt:"The front of his chest", clip:"halls-hs.mp3", z:[
       ["AO",44.3,34.5,"Right of the breastbone, second space"], ["PU",55.7,34.5,"Left of the breastbone, second space"],
@@ -1505,8 +1506,8 @@ const DATA_EXAM = (function(){
       ["FRU",34.7,28.8,"Front, his right, upper"], ["FRM",28.0,49.4,"Front, his right, middle"], ["FRL",26.7,64.7,"Front, his right, lower"],
       ["FLU",65.3,28.8,"Front, his left, upper"], ["FLM",75.0,49.1,"Front, his left, middle"], ["FLL",73.7,65.6,"Front, his left, lower"] ] },
     back: { img:"halls-chest-back.svg", alt:"His back", clip:"halls-crackles.mp3", z:[
-      ["BLU",41.3,27.5,"Back, his left, upper"], ["BLM",42.7,45.6,"Back, his left, middle"], ["BLL",34.3,66.2,"Back, his left, lower"],
-      ["BRU",58.7,27.5,"Back, his right, upper"], ["BRM",57.3,45.6,"Back, his right, middle"], ["BRL",65.7,66.2,"Back, his right, lower"] ] }
+      ["BLU",41.3,27.5,"Back, his left, upper","halls-breath-normal.mp3"], ["BLM",42.7,45.6,"Back, his left, middle"], ["BLL",34.3,66.2,"Back, his left, lower"],
+      ["BRU",58.7,27.5,"Back, his right, upper","halls-breath-normal.mp3"], ["BRM",57.3,45.6,"Back, his right, middle"], ["BRL",65.7,66.2,"Back, his right, lower"] ] }
   };
 
   const core = {
@@ -1892,9 +1893,9 @@ const DATA_HISTORY = {
     lede: "Owen Pritchard, 21, a second-year engineering student, came in by taxi at 19:10 with his flatmate. He has had a cough for a fortnight, he is on antibiotics from his GP, and he is getting worse rather than better. It is a cold December night, the department is full of coughs, his card is the next one in the box, and it is yours.",
     patientLine: "21 · M · engineering student · shared university flat · 72 kg · no known allergies",
     ambulanceLabel: "How he came in",   /* the shell's card label reads "Ambulance sheet": see the build notes */
-    ambulanceSheet: "No ambulance: his flatmate brought him by taxi at 19:10. GP summary printed at reception: seen last Wednesday, cough for about ten days, “chest infection”, amoxicillin 500 mg three times a day for 7 days. No regular medication. No past medical history of note (eczema as a child). No known drug allergies.",
-    triage: "Triage 19:20. Cough 2/52, on amoxicillin day 5, short of breath on exertion, feverish. Triage impression: ?chest infection not responding to antibiotics. Streamed to majors. Nothing given. No bloods sent.",
-    obsLine: "Observations at 19:25."
+    ambulanceSheet: "Owen is a 21-year-old man who was brought in by his flatmate in a taxi at 19:10. He saw his GP last Wednesday with a cough he had had for about ten days, and it was treated as a chest infection with amoxicillin 500 mg three times a day for seven days. He is normally fit and well. He takes no regular medication, has no past medical history of note apart from eczema as a child, and has no known drug allergies.",
+    triage: "He was triaged at 19:20. He has had a cough for two weeks and is on day 5 of his amoxicillin. He has been short of breath on exertion and feeling feverish. The triage nurse thought it was a chest infection not responding to antibiotics and streamed him to majors. He has not been given anything yet, and no bloods have been sent.",
+    obsLine: "His observations were taken at 19:25."
   },
 
   scene: [
@@ -2117,8 +2118,11 @@ const DATA_IX = (function(){
         line:"Venous sample, right antecubital fossa.", rows:GAS_V,
         aliases:A("gas|blood gas|vbg|venous gas|venous blood gas|ph|bicarbonate|bicarb|hco3|base excess|acid base|acid base status|bloodgas|venousgas|vbgs") },
       { id:"udip", name:"Urine dipstick", cost:2, tag:"supp", instant:true,
-        text:"Colour dark brown · Leucocytes negative · Nitrite negative · Blood +++ · Protein + · Glucose negative · Ketones negative · Bilirubin negative · Urobilinogen ++ · pH 6.0 · SG 1.020",
-        byState:{ rbcCold:{ text:"Colour very dark brown · Leucocytes negative · Nitrite negative · Blood +++ · Protein + · Glucose negative · Ketones negative · Bilirubin negative · Urobilinogen +++ · pH 6.0 · SG 1.020" } },
+        /* week 12 (owner, 2026-12-09): drawn as the strip against the bottle's chart; levels index DIP_CHART in ix page.
+           Reads: leucocytes neg, nitrite neg, urobilinogen 4 (++), protein +, pH 6, blood +++, SG 1.020, ketones neg,
+           bilirubin neg, glucose neg; dark brown urine. After cold red cells: very dark, urobilinogen 8 (+++). */
+        dip:{ colour:"#5b2e17", levels:{ Leucocytes:0, Nitrite:0, Urobilinogen:3, Protein:2, pH:1, Blood:4, SG:4, Ketones:0, Bilirubin:0, Glucose:0 } },
+        byState:{ rbcCold:{ dip:{ colour:"#33170b", levels:{ Leucocytes:0, Nitrite:0, Urobilinogen:4, Protein:2, pH:1, Blood:4, SG:4, Ketones:0, Bilirubin:0, Glucose:0 } } } },
         aliases:A("dipstick|urine dip|urine dipstick|urinalysis|dip urine|dipstick urine|dip|urine multistix|urine test strip|urine colour") },
 
       /* typed only, done on Enter, never listed, never a chip */
@@ -2706,7 +2710,7 @@ const DATA_MARKING = (function(){
   D.dxRule = {
     order:"box 1 must hold something (else dxSay.empty1, or dxSay.empty if both are empty); each box must read as list entries (else dxSay.notListed under that box); the picks are then judged as a set",
     wrong:"any death class (FACTS §10) in either box, undenied; or no complication named at all, unless box 1 is the answer's infection and the other box is empty or names only an infection; or neither the infection nor a complication named. A wrong diagnosis is the death screen (ugib/death), drill 0, the plan not reached, work-up credit kept",
-    full:"the infection is Mycoplasma (inf A) and both complications are named exactly (cold 2 + itp 2)",
+    full:"the infection is Mycoplasma (inf A) and an immune thrombocytopenia is named (itp 2); naming the cold haemolysis too is accepted but not required (owner, 2026-12-09)",
     partial:"anything else that is not wrong: docked after the cap by infDock + haemDock, at most docks.max",
     docks:{ inf:{ A:0, P:10, W:15, none:15 }, haem:{ 4:0, 3:10, 2:15, 1:20, 0:20 }, max:30,
       note:"haem = cold + itp. cold: 2 a cold haemolysis named, 1 a haemolysis of another or unnamed type (warm AIHA, AIHA, haemolytic anaemia, Evans), 0 none. itp: 2 an immune thrombocytopenia named (ITP, Evans), 1 a thrombocytopenia not called immune, 0 none. So Evans = 3 → −10; cold agglutinin disease alone or ITP alone = 2 → −15; haemolytic anaemia with thrombocytopenia = 2 → −15; no complication at all with the right infection (haem 0) → −20. Pneumonia with no organism −10; another organism or no infection named −15." },
@@ -2738,7 +2742,8 @@ const DATA_MARKING = (function(){
       return Object.assign(base, { verdict:"wrong", dock:0, cls:"other" });
     }
     const R = D.dxRule.docks;
-    const dock = Math.min(R.max, R.inf[M.inf || "none"] + R.haem[haem]);
+    /* owner, 2026-12-09: Mycoplasma with ITP named is the full answer; the cold haemolysis is welcome but not required */
+    const dock = Math.min(R.max, R.inf[M.inf || "none"] + (M.itp === 2 ? 0 : R.haem[haem]));
     return Object.assign(base, { verdict: dock === 0 ? "full" : "partial", dock });
   };
 
@@ -2762,9 +2767,9 @@ const DATA_MARKING = (function(){
     [A1, "Cold agglutinin disease and Immune thrombocytopenia", "full", 0],     /* two entries typed in one box */
     [A1 + " and Cold agglutinin disease", "ITP", "full", 0],                    /* a set: box does not matter */
     [A1, "Cold agglutinin disease", "partial", 15],
-    [A1, "Immune thrombocytopenia", "partial", 15],
-    [A1, "Evans syndrome", "partial", 10],
-    [A1, "AIHA and ITP", "partial", 10],
+    [A1, "Immune thrombocytopenia", "full", 0],
+    [A1, "Evans syndrome", "full", 0],
+    [A1, "AIHA and ITP", "full", 0],
     [A1, "Warm autoimmune haemolytic anaemia", "partial", 20],
     [A1, "Haemolytic anaemia with thrombocytopenia", "partial", 15],
     [A1, "", "partial", 20],
@@ -2772,12 +2777,12 @@ const DATA_MARKING = (function(){
     [A1, "Community-acquired pneumonia", "partial", 20],
     ["Atypical pneumonia", A2, "partial", 10],
     ["Chest infection", A2, "partial", 10],
-    ["Community-acquired pneumonia", "Immune thrombocytopenia", "partial", 25],
+    ["Community-acquired pneumonia", "Immune thrombocytopenia", "partial", 10],
     ["Pneumococcal pneumonia", A2, "partial", 15],
     ["Infectious mononucleosis", A2, "partial", 15],
     ["Cold agglutinin disease", "Immune thrombocytopenia", "partial", 15],
     [A2, "", "partial", 15],
-    ["Chest infection", "Evans syndrome", "partial", 20],
+    ["Chest infection", "Evans syndrome", "partial", 10],
     ["Lower respiratory tract infection", "Autoimmune haemolytic anaemia", "partial", 30],
     [A1, "Thrombotic thrombocytopenic purpura", "wrong"],
     ["Thrombotic thrombocytopenic purpura", "", "wrong"],
@@ -2808,8 +2813,8 @@ const DATA_MARKING = (function(){
   /* Free text (no entryOf): [box1, box2, verdict, dock]. The negation tests the brief asked for are here. */
   D.dxPhrasings = [
     ["Mycoplasma pneumonia", "TTP unlikely, ITP and cold agglutinin disease", "full", 0],
-    ["Mycoplasma pneumonia", "TTP unlikely, ITP", "partial", 15],
-    ["Mycoplasma pneumonia", "ITP, not TTP", "partial", 15],
+    ["Mycoplasma pneumonia", "TTP unlikely, ITP", "full", 0],
+    ["Mycoplasma pneumonia", "ITP, not TTP", "full", 0],
     ["Mycoplasma pneumonia", "not TTP", "partial", 20],
     ["Mycoplasma pneumonia", "no evidence of TTP; cold agglutinin syndrome with ITP", "full", 0],
     ["Mycoplasma pneumonia", "cold agglutinin disease and ITP rather than TTP", "full", 0],
@@ -2832,12 +2837,12 @@ const DATA_MARKING = (function(){
     ["Mycoplasma pneumonia", "cold agglutinin disease without ITP", "partial", 15],
     ["Mycoplasma pneumonia", "immune thrombocytopenia unlikely, cold agglutinin disease", "partial", 15],
     ["Mycoplasma pneumonia", "non-immune thrombocytopenia and cold agglutinin disease", "partial", 10],
-    ["Mycoplasma pneumonia", "Evans syndrome", "partial", 10],
-    ["Mycoplasma pneumonia", "AIHA + ITP", "partial", 10],
+    ["Mycoplasma pneumonia", "Evans syndrome", "full", 0],
+    ["Mycoplasma pneumonia", "AIHA + ITP", "full", 0],
     ["Mycoplasma pneumonia", "haemolytic anaemia and thrombocytopenia", "partial", 15],
     ["Mycoplasma pneumonia", "hemolytic anemia and low platelets", "partial", 15],
     ["Atypical pneumonia", "cold agglutinin disease and ITP", "partial", 10],
-    ["Community acquired pneumonia", "ITP", "partial", 25],
+    ["Community acquired pneumonia", "ITP", "partial", 10],
     ["Strep pneumoniae pneumonia", "cold agglutinin disease and ITP", "partial", 15],
     ["S. pneumoniae", "cold agglutinin disease and ITP", "partial", 15],
     ["Mycoplasma negative", "cold agglutinin disease and ITP", "partial", 15],
@@ -3145,11 +3150,11 @@ const DATA_MARKING = (function(){
         beforeCap:-15, after:{ dangers:0, dock:0 }, shown:0, rank:"The morbidity meeting.",
         deathCls:"TTP", lo:{ LO1:"miss", LO2:"miss", LO3:"miss", LO4:"miss", LO5:"miss" } } },
 
-    { id:"g_evans", name:"The model run, the blood called Evans syndrome (a docked pass)",
-      acts:[ ["workup","W1"], ["commit",A1,"Evans syndrome"], ["plan",PERFECT], ["close"], ["drill",ALL9] ],
-      expect:Object.assign({ dx:"partial", dxPts:40, dock:10, disc:DISC20 }, Z, {
+    { id:"g_evans", name:"The model run, Mycoplasma named with no complication (a docked pass; owner 2026-12-09: Mycoplasma + ITP or Evans is now full)",
+      acts:[ ["workup","W1"], ["commit",A1,""], ["plan",PERFECT], ["close"], ["drill",ALL9] ],
+      expect:Object.assign({ dx:"partial", dxPts:40, dock:20, disc:DISC20 }, Z, {
         plan:P(8,8,6,6,6,6,3,3,2,2), sequelae:{}, band:"home5", drill:{ right:9, pts:36 }, time:T10, death:0,
-        beforeCap:176, after:{ dangers:0, dock:-10 }, shown:150, rank:"Registrar instinct.",
+        beforeCap:176, after:{ dangers:0, dock:-20 }, shown:140, rank:"Registrar instinct.",
         lo:{ LO1:"part", LO2:"hit", LO3:"hit", LO4:"hit", LO5:"hit" } }) },
 
     { id:"g_slow", name:"Good but slow: every question, every core row, ten typed looks, every bedside test, one round with group and save; committed when it lands (after 21:00), the full plan",
@@ -5132,11 +5137,12 @@ function auscClip(file){
   return a;
 }
 /* every clip a listening row can play: each view's own (no zone carries a clip of its own in this case) */
-const AUSC_FILES = [...new Set(Object.values(CASE.zones).map(m=>m.clip))];
+/* week 12 (owner, 2026-12-09): a zone may carry its own clip as a fifth element, else it plays its view's */
+const AUSC_FILES = [...new Set(Object.values(CASE.zones).flatMap(m=>[m.clip, ...m.z.map(x=>x[4]).filter(Boolean)]))];
 /* the clip a ring plays: its view's (CASE.zones[mode].clip); null once it has failed */
-function auscFor(mode){ const view = CASE.zones[mode].clip; return AUSC.failed.has(view) ? null : auscClip(view); }
+function auscFor(mode, z){ const zz = z && CASE.zones[mode].z.find(x=>x[0]===z), view = (zz && zz[4]) || CASE.zones[mode].clip; return AUSC.failed.has(view) ? null : auscClip(view); }
 /* a recording cannot be played: a view's clip has failed */
-const auscBroken = () => [...AUSC.failed].some(f=>Object.values(CASE.zones).some(m=>m.clip === f));
+const auscBroken = () => [...AUSC.failed].some(f=>AUSC_FILES.includes(f));
 /* the one line under a listening picture; it says the clip is missing once one cannot be played */
 const auscNoteText = () => auscBroken() ? CASE.examSay.noClip : CASE.examSay.ausc;
 /* the whole finding of a listening row: the Front / Back switch (Respiratory only), the picture with its rings, the note.
@@ -5160,7 +5166,7 @@ mpOn("screen", id=>{ if(id !== "work") auscLeave(); });
 if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("visibilitychange", ()=>{ if(document.hidden) auscLeave(); });
 function auscTap(z){
   const mode = Object.keys(CASE.zones).find(k=>CASE.zones[k].z.some(x=>x[0]===z)); if(!mode || S.planBusy) return;
-  const a = auscFor(mode), was = AUSC.playing;
+  const a = auscFor(mode, z), was = AUSC.playing;
   auscStop();
   if(was !== z && a && a.play){ try { a.currentTime = 0; } catch(err){} AUSC.playing = z; const p = a.play(); if(p && p.catch) p.catch(()=>{ AUSC.playing = null; auscMark(); }); }
   if(!S.passZones.has(z)){ S.passZones.add(z); S.zones.add(z); tick(0.3); updateTabDots(); }
@@ -5571,6 +5577,79 @@ function ixFill(text, vals){
   return fillBraces(s0, vals);
 }
 function ixRow(r, vals){ const f = fillRow(r, vals); if(!f[5]) f[5] = rangeFlag(f[1], f[3]); return f; }
+/* ---------- week 12 (owner, 2026-12-09): the venous gas and the urine dipstick are pictures, not tables ----------
+   gasSlipImg(): the analyser's thermal printout, drawn from the live rows (the Hb moves on the clock), so a repeat is a
+   new slip with its own time. dipImg(): the strip held against the bottle's colour chart, with the urine in its pot; no
+   result is written anywhere, the player reads the pads against the chart. Both are inline SVG in a zoomable <img>. */
+const svgEsc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const svgImg = (svg, alt) => `<img class="zoomable wide" alt="${attrText(alt)}" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}">`;
+function gasSlipImg(x, vals, at){
+  const rows = x.rows.map(r=>ixRow(r, vals)), W = 360, top = 150, lh = 26, H = top + rows.length * lh + 70;
+  const mono = `font-family="'Courier New',Courier,monospace"`;
+  let t = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W+40} ${H+20}" width="${W+40}" height="${H+20}">`
+    + `<rect x="24" y="14" width="${W}" height="${H}" fill="#000" opacity=".12"/>`
+    + `<path d="M20 10 h${W} v${H-8} l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 l-12 8 l-12 -8 Z" fill="#fbfaf4" stroke="#cfc9b8"/>`
+    + `<g ${mono} fill="#2b2b2b">`
+    + `<text x="40" y="42" font-size="17" font-weight="700">BLOOD GAS ANALYSER</text>`
+    + `<text x="40" y="64" font-size="13">Emergency Dept · Majors</text>`
+    + `<text x="40" y="84" font-size="13">Patient: PRITCHARD, Owen</text>`
+    + `<text x="40" y="104" font-size="13">Sample: ${x.id === "abg" ? "ARTERIAL" : "VENOUS"}   Time: ${fmtClock(at)}</text>`
+    + `<line x1="40" y1="${top-24}" x2="${W}" y2="${top-24}" stroke="#2b2b2b" stroke-dasharray="4 3"/>`;
+  rows.forEach((r, i) => {
+    const y = top + i * lh, flag = r[5] === "hi" ? "↑" : r[5] === "lo" ? "↓" : "";
+    t += `<text x="40" y="${y}" font-size="15">${svgEsc(r[0])}</text>`
+      + `<text x="${W-150}" y="${y}" font-size="15" font-weight="700" text-anchor="end">${svgEsc(r[1])}${flag}</text>`
+      + `<text x="${W-142}" y="${y}" font-size="13">${svgEsc(r[2])}</text>`
+      + (r[3] ? `<text x="${W}" y="${y}" font-size="11" text-anchor="end" fill="#6b6b6b">${svgEsc(r[3])}</text>` : "");
+  });
+  const yb = top + rows.length * lh;
+  t += `<line x1="40" y1="${yb-8}" x2="${W}" y2="${yb-8}" stroke="#2b2b2b" stroke-dasharray="4 3"/>`
+    + `<text x="40" y="${yb+16}" font-size="12">Operator: ED · Cubicle 9</text></g></svg>`;
+  return svgImg(t, x.id === "abg" ? "Arterial blood gas printout" : "Venous blood gas printout");
+}
+/* the bottle's chart: [pad, [[caption, colour], …]]; levels = the strip's pad, as an index into each scale */
+const DIP_CHART = [
+  ["Leucocytes",  [["neg","#efe6c8"],["trace","#e2d6d0"],["+","#cbb4c6"],["++","#a587ad"],["+++","#7b5890"]]],
+  ["Nitrite",     [["neg","#f6eedd"],["pos","#f0c2cc"],["pos","#e38ba3"]]],
+  ["Urobilinogen",[["0.2","#f6d6ae"],["1","#f1ba92"],["2","#eb9b84"],["4","#e17d78"],["8","#d25e69"]]],
+  ["Protein",     [["neg","#e7ea8a"],["trace","#d2de8b"],["+","#b4cf96"],["++","#8cbea1"],["+++","#62a39d"]]],
+  ["pH",          [["5","#f2994a"],["6","#e4b448"],["6.5","#c6bd48"],["7","#99b056"],["7.5","#6c9f63"],["8","#3c8c78"],["8.5","#2c6d84"]]],
+  ["Blood",       [["neg","#f0d558"],["trace","#c7ce54"],["+","#9abb5b"],["++","#5a985e"],["+++","#2d684d"]]],
+  ["SG",          [["1.000","#215e6b"],["1.005","#3f7166"],["1.010","#5f845a"],["1.015","#81954d"],["1.020","#a3a145"],["1.025","#bba73f"],["1.030","#c9a63a"]]],
+  ["Ketones",     [["neg","#f0d8c1"],["trace","#e6bdae"],["+","#d69099"],["++","#b6637e"],["+++","#883b60"]]],
+  ["Bilirubin",   [["neg","#f1e9cf"],["+","#e5d1b6"],["++","#d6b6a0"],["+++","#c3998a"]]],
+  ["Glucose",     [["neg","#8dd2d5"],["trace","#9bcf98"],["+","#a7bf67"],["++","#a69746"],["+++","#8b6838"]]]
+];
+function dipImg(x){
+  const st = x.byState ? stateOf(x.byState) : null, d = (st && x.byState[st].dip) || x.dip;
+  const rowH = 44, top = 40, W = 820, H = top + DIP_CHART.length * rowH + 30, bx = 230, sw = 46, gap = 8, stripX = W - 70;
+  let t = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif">`
+    + `<rect width="${W}" height="${H}" fill="#f4efe4"/>`
+    /* the pot */
+    + `<rect x="34" y="${top+60}" width="110" height="200" rx="10" fill="#e9eef0" stroke="#5f6b70" stroke-width="3"/>`
+    + `<rect x="37" y="${top+110}" width="104" height="147" rx="8" fill="${d.colour}"/>`
+    + `<rect x="44" y="${top+116}" width="14" height="130" rx="6" fill="#fff" opacity=".18"/>`
+    + `<rect x="28" y="${top+40}" width="122" height="24" rx="5" fill="#c9302c" stroke="#7d1d1a" stroke-width="2"/>`
+    /* the chart on the bottle */
+    + `<rect x="${bx-60}" y="${top-26}" width="${stripX-bx+40}" height="${H-top}" rx="12" fill="#fffdf7" stroke="#b9b09c" stroke-width="2"/>`;
+  DIP_CHART.forEach(([pad, scale], i) => {
+    const y = top + i * rowH;
+    t += `<text x="${bx-48}" y="${y+22}" font-size="13" fill="#333">${svgEsc(pad)}</text>`;
+    scale.forEach(([cap, col], k) => {
+      const x0 = bx + 40 + k * (sw + gap);
+      t += `<rect x="${x0}" y="${y+4}" width="${sw}" height="22" rx="3" fill="${col}" stroke="#00000022"/>`
+        + `<text x="${x0+sw/2}" y="${y+38}" font-size="10" fill="#666" text-anchor="middle">${svgEsc(cap)}</text>`;
+    });
+    t += `<line x1="${bx+40+scale.length*(sw+gap)}" y1="${y+15}" x2="${stripX-6}" y2="${y+15}" stroke="#d8d0bf" stroke-dasharray="2 4"/>`;
+  });
+  /* the strip, held beside the chart, one pad to a row */
+  t += `<rect x="${stripX}" y="${top-14}" width="34" height="${DIP_CHART.length*rowH+8}" rx="3" fill="#ffffff" stroke="#9a937f" stroke-width="2"/>`;
+  DIP_CHART.forEach(([pad, scale], i) => {
+    const k = Math.max(0, Math.min(scale.length - 1, d.levels[pad] || 0));
+    t += `<rect x="${stripX+5}" y="${top+i*rowH+4}" width="24" height="22" rx="2" fill="${scale[k][1]}" stroke="#00000033"/>`;
+  });
+  return svgImg(t + `</svg>`, "Urine dipstick against the bottle's chart, beside the urine pot");
+}
 /* the CT the radiologist protocolled from the clinical details, waiting for its snapshot: { id, typed } */
 let IX_PROTOCOL = null;
 /* The result as it stands when the sample is taken. Every brace is filled from valsAt(entry.sampleAt): the moving values
@@ -5589,8 +5668,8 @@ function snapResult(x, entry){
       /* the drawing has no figures: the machine's line is printed beside it, as text */
       const pic = imgTag(f.film.img, f.film.imgFallback, x.imgAlt, "wide");
       return (pic ? `<div class="finding">${pic}</div>` : "") + ixText(ixFill(CASE.ecg.line, vals)); }
-    case "gas": case "abg":      /* no printout in this case: the line, then the rows */
-      return ixText(x.line) + x.rows.map(r=>labRowHTML(ixRow(r, vals))).join("");
+    case "gas": case "abg":      /* week 12: the analyser's printout, drawn from the rows at the sample's minute */
+      return ixText(x.line) + `<div class="finding">${gasSlipImg(x, vals, at)}</div>`;
   }
   if(x.defer) return ixText(x.ack || "Sent.");
   let body = "";
@@ -5600,6 +5679,7 @@ function snapResult(x, entry){
   if(x.labs) body += x.labs.map(l=>labRowHTML(ixRow(l, vals))).join("");
   if(x.line) body += ixText(ixFill(x.line, vals));
   if(x.img){ const pic = imgTag(x.img, x.imgFallback, x.imgAlt, "wide"); if(pic) body += `<div class="finding">${pic}</div>`; }
+  if(x.dip) body += `<div class="finding">${dipImg(x)}</div>`;      /* week 12: the dipstick is a picture, no words */
   const st = x.byState ? stateOf(x.byState) : null, text = st && x.byState[st].text ? x.byState[st].text : x.text;
   if(text) body += ixText(ixFill(text, vals));
   if(x.lines) body += `<div class="labtext record">${x.lines.map(l=>`<p>${lt(ixFill(l, vals))}</p>`).join("")}</div>`;
