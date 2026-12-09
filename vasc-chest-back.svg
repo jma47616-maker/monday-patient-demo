@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640">
+  <title>His back</title>
+  <!-- Listening plate, 600 by 640, same frame and zone geometry as week 11 (pain-chest-back.svg), redrawn as a thin elderly man sitting forward: spinous processes, both shoulder blades and the lower ribs showing; gown down at the waist. Viewer's left is his left. Unmarked skin by design. -->
+  <defs>
+    <clipPath id="vcBackBody"><path d="M252 0 L250 92 C210 112 150 120 104 134 C70 144 52 170 46 210 L30 640 L570 640 L554 210 C548 170 530 144 496 134 C450 120 390 112 350 92 L348 0 Z"/></clipPath>
+  </defs>
+  <rect width="600" height="640" fill="#f3e5c8"/>
+  <path d="M252 0 L250 92 C210 112 150 120 104 134 C70 144 52 170 46 210 L30 640 L570 640 L554 210 C548 170 530 144 496 134 C450 120 390 112 350 92 L348 0 Z" fill="#e8c2a2" stroke="#241c15" stroke-width="5" stroke-linejoin="round"/>
+  <g clip-path="url(#vcBackBody)">
+    <path d="M46 210 L30 640 H130 C114 430 130 280 160 210 C180 160 210 120 250 92 C210 112 150 120 104 134 C70 144 52 170 46 210 Z" fill="#d9ab86" opacity=".55"/>
+    <path d="M554 210 L570 640 H520 C516 430 500 300 476 232 Z" fill="#d9ab86" opacity=".3"/>
+    <path d="M286 80 C282 250 284 420 288 560 H312 C316 420 318 250 314 80 Z" fill="#d9ab86" opacity=".55"/>
+    <path d="M222 168 L214 214 L216 370 C190 330 160 270 148 214 C164 192 196 172 222 168 Z" fill="#d9ab86" opacity=".45"/>
+    <path d="M378 168 L386 214 L384 370 C410 330 440 270 452 214 C436 192 404 172 378 168 Z" fill="#f0d5c0" opacity=".55"/>
+    <path d="M216 372 C232 340 236 260 226 214 L238 214 C246 270 244 344 228 380 Z M384 372 C368 340 364 260 374 214 L362 214 C354 270 356 344 372 380 Z" fill="#c9966f" opacity=".45"/>
+    <g fill="#d3a07c" opacity=".45">
+      <path d="M128 396 C170 404 214 410 262 404 L262 414 C214 420 170 414 128 408 Z"/><path d="M472 396 C430 404 386 410 338 404 L338 414 C386 420 430 414 472 408 Z"/>
+      <path d="M126 436 C170 446 214 452 262 446 L262 456 C214 462 170 456 126 448 Z"/><path d="M474 436 C430 446 386 452 338 446 L338 456 C386 462 430 456 474 448 Z"/>
+      <path d="M124 476 C170 486 214 490 262 484 L262 494 C214 500 170 496 124 488 Z"/><path d="M476 476 C430 486 386 490 338 484 L338 494 C386 500 430 496 476 488 Z"/>
+    </g>
+    <path d="M250 0 L250 92 C270 84 330 84 350 92 L350 0 Z" fill="#d9ab86" opacity=".35"/>
+  </g>
+  <g fill="none" stroke="#241c15" stroke-width="4" stroke-linecap="round">
+    <path d="M124 232 C120 330 116 480 110 640"/><path d="M476 232 C480 330 484 480 490 640"/>
+  </g>
+  <g fill="none" stroke="#a5704f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M300 70 V560" stroke-width="3" opacity=".7"/>
+    <path d="M222 168 L214 214 L216 370 C190 330 160 270 148 214"/><path d="M214 224 C180 210 150 190 124 168" stroke-width="6" opacity=".9"/>
+    <path d="M378 168 L386 214 L384 370 C410 330 440 270 452 214"/><path d="M386 224 C420 210 450 190 476 168" stroke-width="6" opacity=".9"/>
+    <path d="M128 392 C170 400 214 406 262 400 M472 392 C430 400 386 406 338 400 M126 432 C170 442 214 448 262 442 M474 432 C430 442 386 448 338 442 M124 472 C170 482 214 486 262 480 M476 472 C430 482 386 486 338 480" stroke-width="3" opacity=".65"/>
+  </g>
+  <g fill="#f0d5c0" stroke="#a5704f" stroke-width="2.5">
+    <ellipse cx="300" cy="62" rx="10" ry="8"/><ellipse cx="300" cy="100" rx="9" ry="7"/><ellipse cx="300" cy="140" rx="9" ry="7"/><ellipse cx="300" cy="180" rx="8.5" ry="6.5"/><ellipse cx="300" cy="220" rx="8.5" ry="6.5"/><ellipse cx="300" cy="260" rx="8" ry="6"/><ellipse cx="300" cy="300" rx="8" ry="6"/><ellipse cx="300" cy="340" rx="8" ry="6"/><ellipse cx="300" cy="380" rx="8" ry="6"/><ellipse cx="300" cy="420" rx="8" ry="6"/><ellipse cx="300" cy="460" rx="8.5" ry="6.5"/>
+  </g>
+  <path d="M60 210 C60 180 80 150 120 140 M540 210 C540 180 520 150 480 140" fill="none" stroke="#f0d5c0" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+  <path d="M150 124 q-30 10 -60 40 M450 124 q30 10 60 40" fill="none" stroke="#b98a6f" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+  <path d="M262 26 q38 10 76 0 M266 46 q34 8 68 0" fill="none" stroke="#b98a6f" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <path d="M36 542 Q40 512 80 508 Q300 526 520 508 Q560 512 564 542 Z" fill="#c9d7d3" stroke="#241c15" stroke-width="5" stroke-linejoin="round"/><path d="M90 518 q30 12 60 4 M440 520 q30 8 60 -2" fill="none" stroke="#a3b8b2" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#8fa9a2"><circle cx="70" cy="534" r="4"/><circle cx="116" cy="540" r="4"/><circle cx="162" cy="528" r="4"/><circle cx="208" cy="534" r="4"/><circle cx="254" cy="540" r="4"/><circle cx="300" cy="528" r="4"/><circle cx="346" cy="534" r="4"/><circle cx="392" cy="540" r="4"/><circle cx="438" cy="528" r="4"/><circle cx="484" cy="534" r="4"/><circle cx="530" cy="540" r="4"/></g>
+  <path d="M0 546 Q150 532 300 542 Q450 552 600 540 V640 H0 Z" fill="#e8c9a8" stroke="#241c15" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M30 574 h36 M126 574 h36 M222 574 h36 M318 574 h36 M414 574 h36 M510 574 h36 M78 612 h36 M174 612 h36 M270 612 h36 M366 612 h36 M462 612 h36 M558 612 h36" stroke="#c9a582" stroke-width="4" stroke-linecap="round"/>
+</svg>

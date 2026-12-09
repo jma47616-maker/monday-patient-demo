@@ -726,7 +726,7 @@ const BASE=new URL('.',location.href).href;
    played last week's build gets this week's file instead of the cached one.
    The cases parse the return URL with `new URL()`, so an existing ?v= is
    preserved when they append mp_done/mp_score. */
-const APP_VERSION='1.5.33';
+const APP_VERSION='1.5.34';
 
 /* ============ governance notice ============
    One source of truth for the Caldicott / simulation-only wording.
@@ -775,6 +775,9 @@ function feedbackBannerHTML(){
 /* PREVIEW_WEEKS: built but not released. Only an observer account (public.observers) can open them;
    trainees still see them locked. Release = move the id into OPEN_WEEKS and drop it here. */
 const PREVIEW_WEEKS = ['w12'];
+/* PREVIEW_URLS: a rebuilt case staged beside the live one. An observer launching that week gets the rebuild;
+   everyone else still gets w.url. Swap = point w.url at the new file (or copy it over) and drop the entry. */
+const PREVIEW_URLS = { w01:'ugib-v2.html', w02:'mi-v2.html', w03:'ttp-v2.html', w04:'thyroid-v2.html', w05:'haemoptysis-v2.html' };
 const isOpen    = w => OPEN_WEEKS.includes(w.id) || (IS_OBSERVER && PREVIEW_WEEKS.includes(w.id));
 
 /* ============================================================
@@ -1993,7 +1996,7 @@ function launch(id){ const w=PROGRAM.find(x=>x.id===id); if(!w||!w.url){toast('C
   /* The real gate. Every visible path is styled for it, but this is the one
      that actually holds - the delegated [data-launch] handler can be reached
      from markup rendered before a state change. */
-  if(!guestOK(w)){ openWeek(id); toast('Create a free account to play this one.'); return; } const ret=encodeURIComponent(location.origin+location.pathname+'?v='+APP_VERSION); location.href=`${w.url}${w.url.includes('?')?'&':'?'}v=${APP_VERSION}&return=${ret}&week=${id}`; }
+  if(!guestOK(w)){ openWeek(id); toast('Create a free account to play this one.'); return; } const ret=encodeURIComponent(location.origin+location.pathname+'?v='+APP_VERSION); const url=(IS_OBSERVER&&PREVIEW_URLS[id])?BASE+PREVIEW_URLS[id]:w.url; location.href=`${url}${url.includes('?')?'&':'?'}v=${APP_VERSION}&return=${ret}&week=${id}`; }
 function updateBell(){ const cur=[...PROGRAM].reverse().find(isOpen); $('#belldot').classList.toggle('on', !!(cur&&!(PROG[cur.id]||{}).caseDone)); }
 $('#bell').onclick=()=>go('home');
 function escapeHtml(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
