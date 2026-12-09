@@ -726,7 +726,7 @@ const BASE=new URL('.',location.href).href;
    played last week's build gets this week's file instead of the cached one.
    The cases parse the return URL with `new URL()`, so an existing ?v= is
    preserved when they append mp_done/mp_score. */
-const APP_VERSION='1.5.32';
+const APP_VERSION='1.5.33';
 
 /* ============ governance notice ============
    One source of truth for the Caldicott / simulation-only wording.
@@ -772,7 +772,10 @@ function feedbackBannerHTML(){
     + `<div>I am writing this up. <b>Was it worth your fifteen minutes?</b> Anonymous, about 5 minutes, even if you stopped playing.</div>`
     + `<a class="btn btn--sm" href="${BASE}${FEEDBACK.url}?v=${APP_VERSION}&return=${encodeURIComponent(location.origin+location.pathname)}">Give feedback</a></div>`;
 }
-const isOpen    = w => OPEN_WEEKS.includes(w.id);
+/* PREVIEW_WEEKS: built but not released. Only an observer account (public.observers) can open them;
+   trainees still see them locked. Release = move the id into OPEN_WEEKS and drop it here. */
+const PREVIEW_WEEKS = ['w12'];
+const isOpen    = w => OPEN_WEEKS.includes(w.id) || (IS_OBSERVER && PREVIEW_WEEKS.includes(w.id));
 
 /* ============================================================
    GUEST ALLOWANCE - which cases play without an account.
@@ -847,7 +850,7 @@ const PROGRAM=[
   evidence:'ESVS 2025 mesenteric and renal guideline · WSES 2022 acute mesenteric ischaemia · NICE NG148 (contrast in an emergency) · Cochrane: analgesia in acute abdominal pain · EHRA 2021 DOAC practical guide · NICE NG5 medicines reconciliation',
   obj:['Treat ten-out-of-ten pain with a soft abdomen as an alarm, not a reassurance','Do not be reassured by a NEWS2 of 4 or a first lactate of 2.6: repeat the gas and read the trend','Find the source: send the apixaban level rather than taking the list at its word, and join the AF to the abdomen','Ask for the right scan now: a CT angiogram, arterial and portal venous phases, without waiting for the creatinine','Call the surgeons early: time to flow decides the bowel','Treat while you wait: fluid, opioid, nil by mouth, antibiotics, heparin as the surgeons direct; leave the AF alone'],
   read:[{t:'ESVS 2025 clinical practice guidelines on mesenteric arterial and venous disease (chapter 5)',url:'https://doi.org/10.1016/j.ejvs.2025.06.010'},{t:'WSES 2022 guidelines: acute mesenteric ischaemia',url:'https://doi.org/10.1186/s13017-022-00443-x'},{t:'NICE NG148 — contrast in an emergency (recs 1.1.5–1.1.7)',url:'https://www.nice.org.uk/guidance/ng148/chapter/Recommendations'},{t:'Cochrane — analgesia in acute abdominal pain',url:'https://doi.org/10.1002/14651858.CD005660.pub3'},{t:'EHRA 2021 practical guide on NOACs in atrial fibrillation',url:'https://doi.org/10.1093/europace/euab065'}]},
- {id:'w12',t:'The mystery finale',sub:'Everything you have learned',month:'Month 3',caseId:null,url:null,debrief:'video',
+ {id:'w12',t:'The mystery finale',sub:'Everything you have learned',month:'Month 3',caseId:'halls',url:BASE+'halls.html',debrief:'video',
   evidence:'Synthesis across the series — NICE, RCUK and specialty-society guidance',
   obj:['Reason from a constellation','Treat the cause, not the number','Know when to stop'],
   read:[{t:'Bring it all together — revision'}]},
@@ -928,7 +931,7 @@ function clearPending(){ PENDING_EMAIL=''; try{sessionStorage.removeItem(PENDING
 let PROFILE=null;     // {pseudonym, cohort}
 let GUEST=false;
 let IS_ADMIN=false;   // set from the DB after sign-in, never assumed from the client
-let IS_OBSERVER=false; // an account that opens every debrief and saves no score (public.observers)
+var IS_OBSERVER=false; // an account that opens every debrief and saves no score (public.observers)
 let PROG={};          // { w01:{caseDone,score,debriefDone}, ... }
 let READ={};          // { 'w01:0':true }
 let REFL=[];          // [{week_id,body,created_at}]
