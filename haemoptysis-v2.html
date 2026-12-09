@@ -1801,7 +1801,7 @@ const DATA_HISTORY = {
     title: "He coughed up blood",
     lede: "It is 02:40. Work him up the way you would on the night take — examine, investigate, treat as you go. Every move costs ward time, and some results will not be back until the day team arrive.",
     patientLine: "81 · M · from a residential home, with a transfer sheet and nobody else · 63 kg",
-    ambulanceSheet: "Brought in by ambulance from Meadowcroft, the residential home where he has lived for two years, with a transfer sheet and nobody else. The night staff rang 999 when they turned him at half past one and he coughed blood into a tissue; the home’s probe read 86%. They say he has been generally unwell and more muddled than usual for a week or two, off his legs, and his legs are getting puffier. The GP started amoxicillin on Tuesday for a crackly chest. He has vascular dementia and cannot tell you anything about any of it. The ambulance put him on four litres.",
+    ambulanceSheet: "81M was brought in by ambulance from Meadowcroft, the residential home where he has lived for two years, with a transfer sheet and nobody else. The night staff rang 999 at half past one, when they turned him and he coughed blood into a tissue, and the home’s probe read 86%. They say he has been generally unwell and more muddled than usual for a week or two, he has gone off his legs, and his legs have been getting puffier. He was seen by his GP on Tuesday with a crackly chest and was started on amoxicillin. He has vascular dementia and cannot tell you anything about any of it. The ambulance crew put him on four litres of oxygen.",
     triage: "",                      /* GATE 3: week 5 had no triage line; the shell must hide an empty one */
     obsLine: "Observations at 02:40.",
     steps: [                         /* week 5's how-to list (A:52–57); step 3's bleep-loop sentence removed at Gate 3 (loop dropped) */
@@ -1986,11 +1986,11 @@ const DATA_IX = (function(){
 
   /* the full GP record, as it lands at 08:00 (week 5's scr.landed, cleaned) */
   const GP_LINES = [
-    "Consultations, last six months:",
-    "June — Bloods at a routine review: Hb 128 → 118, creatinine 88 → 104, CRP 41, urea 9.2. “Mildly deranged renal function — likely dehydration. Encourage fluids. Repeat 6/52.” Not repeated.",
-    "July — Dipstick at routine review: blood 2+, protein 1+. “Non-visible haematuria — urology 2WW per NG12.” No microscopy. No PCR.",
-    "2 weeks ago — “Bilateral knee pain, worse. Naproxen 500 mg bd.”",
-    "Tuesday — Home visit. “Crackles both bases, T 37.6, SpO₂ 93%. Amoxicillin. Review if worse.”"
+    "His consultations over the last six months:",
+    "In June he had bloods at a routine review. His Hb had gone from 128 to 118, his creatinine from 88 to 104, his CRP was 41 and his urea 9.2. The GP wrote that the renal function was mildly deranged, likely from dehydration, encouraged fluids and planned a repeat in six weeks. It was not repeated.",
+    "In July a dipstick at a routine review showed blood 2+ and protein 1+. The GP recorded non-visible haematuria and referred him to urology on the two-week-wait pathway under NG12. No microscopy or protein–creatinine ratio was sent.",
+    "Two weeks ago his knee pain had got worse on both sides, and he was started on naproxen 500 mg twice a day.",
+    "On Tuesday the GP visited him at the home and found crackles at both bases, a temperature of 37.6 and saturations of 93%. He was started on amoxicillin, to be reviewed if he got worse."
   ];
   const CT_FORMAL_ALT = "Formal report, 09:00 — consultant chest radiologist:\n\n“No filling defect in the pulmonary arteries to subsegmental level. Extensive bilateral ground-glass opacification with patchy dependent consolidation, no lobar predominance, no nodules, no cavitation, no effusion, no lymphadenopathy. Heart size normal. Appearances are non-specific — clinical and biochemical correlation advised.”";
 
@@ -2146,16 +2146,16 @@ const DATA_IX = (function(){
     /* records, scores, the lab and the procedures (week 5's "special" group; week 10's records form for the sheet) */
     records: [
       { id:"sheet", name:"Care-home transfer sheet", cost:5, tag:"key", cueOk:"the care home's sheet as written",
-        lines:[ "Meadowcroft Residential Home — transfer sheet, printed 02:05.",
-                "Vascular dementia (2023). Hypertension. OA knees. TIA 2019. Weight 63 kg (last month).",
-                "Medications: amlodipine 10 mg, atorvastatin 20 mg, aspirin 75 mg, naproxen 500 mg bd (started 15 days ago, GP, knees), amoxicillin 500 mg tds (started Tuesday, GP, chest).",
-                "Fluid chart, last 7 days: intake 1.4–1.6 L/day (“encouraged fluids — poor appetite”). Pads changed 2–3/day.",
-                "Mobility: hoisted for 2 weeks. “Generally unwell, more confused than usual, legs swollen.”",
-                "NOK: daughter, Karen — 07700 900 341 — “ring in the morning unless serious.”" ],
+        lines:[ "Meadowcroft Residential Home transfer sheet, printed at 02:05.",
+                "He has vascular dementia, diagnosed in 2023, hypertension, osteoarthritis of the knees and a TIA in 2019. He weighed 63 kg last month.",
+                "He takes amlodipine 10 mg, atorvastatin 20 mg and aspirin 75 mg. The GP started naproxen 500 mg twice a day for his knees 15 days ago, and amoxicillin 500 mg three times a day for his chest on Tuesday.",
+                "Over the last seven days he has drunk 1.4 to 1.6 litres a day. Staff have been encouraging fluids because his appetite is poor. His pads are changed two or three times a day.",
+                "He has needed the hoist for two weeks. Staff describe him as generally unwell, more confused than usual, with swollen legs.",
+                "His next of kin is his daughter, Karen, on 07700 900 341, who asks to be rung in the morning unless it is serious." ],
         aliases:A("transfer sheet|care home sheet|the sheet|care home notes|care home records|home notes|handover sheet|transfer form|nursing home notes|residential home notes|care home chart|fluid chart|food chart|the chart from the home|what did the home send|medication chart|mar chart|care home mar") },
       { id:"scr", name:"Summary Care Record", cost:5, tag:"supp", cueOk:"the GP's own notes as written (the June misreading is the point)",
         markNote:"Gate 3 (light night form, Gate 1 decision 2: no waiting): the Summary Care Record with additional information is read in the round, so the GP story and the June baselines (earlierAfter:'scr') are back with it. Week 5 held it to 08:00.",
-        text:"Summary Care Record, with additional information (consent recorded): amlodipine, atorvastatin, aspirin, naproxen (15/d), amoxicillin. No known drug allergies.\n\n" + GP_LINES.join("\n"),
+        text:"Summary Care Record, with additional information (consent recorded). He is on amlodipine, atorvastatin, aspirin, naproxen (for the last 15 days) and amoxicillin. He has no known drug allergies.\n\n" + GP_LINES.join("\n"),
         aliases:A("summary care record|scr|gp summary|gp medications|gp meds|allergies|allergy|gp allergies|medication history|drug history from the gp|the gp system|emis|systmone|gp record|gp records|gp notes|practice notes|primary care record|the practice|gp letter|gp letters|old notes|previous notes|hospital notes|past notes|the notes") },
       { id:"wells", name:"Wells score for PE", cost:1, tag:"supp", cueOk:"the score as tallied; no commentary",
         text:"Clinical signs of DVT (swollen legs) 3 · PE the most likely diagnosis 3 · heart rate over 100 1.5 · immobilisation ≥3 days 1.5 · haemoptysis 1 → Wells 10 — PE likely.",
